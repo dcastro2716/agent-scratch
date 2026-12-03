@@ -221,7 +221,7 @@ Equipo `team-01`. Dominio `fees` (comisiones).
 | Comprobación | Resultado |
 |---|---|
 | Tests en el contenedor (paso 3) | Docker construyó `agent:test`. `docker run --rm agent:test` terminó con 139 pruebas aprobadas y 5 omitidas en 9.14 s (L98–101). |
-| Acción aprobada después de reiniciar `uvicorn` (paso 2, Cosmos DB) | Verificación parcial. `uvicorn` arrancó con Cosmos DB (`workshop/team-01`) como almacén de conversaciones y `GET /health` devolvió HTTP 200 en local. Falta la evidencia de una acción pendiente antes del reinicio y de su aprobación posterior en la misma sesión. |
+| Acción aprobada después de reiniciar `uvicorn` (paso 2, Cosmos DB) | Verificado. Se envió `POST /chat` con un pedido de devolución de FEE-4002 → `request_fee_refund` quedó en `pending_approval` (session `9604a404`, action `call-5eea3466`). Se mató uvicorn (`Stop-Process`), se confirmó que `/health` no respondía, se reinició uvicorn (Cosmos DB `workshop/team-01`). Tras el reinicio, `POST /chat/actions` con la misma session y action_id aprobó la acción: la tool se ejecutó y devolvió `RFD-9001` (status `registered`). La acción pendiente sobrevivió al reinicio gracias a Cosmos DB. |
 | Imagen desplegada (`team-NN/agent:<sha>`) | `acrworkshopjsu3.azurecr.io/team-01/agent:3b3d309bbab5361316ad4bd72f712a160530947c`. Referencia confirmada mediante la consulta de la revisión en Azure Container Apps. Logs identifica la revisión. |
 | Revisión activa y duración del job `deploy` | La revisión `ca-agent-chat-01--0000003` tenía una réplica en ejecución. La duración del job queda pendiente del registro de GitHub Actions. |
 | `/health` del agente desplegado | La comprobación inicial devolvió `ok`. Un intento posterior de `uv run python dev/chat.py` agotó el tiempo de espera de 30 s mientras esperaba la respuesta de `/health` (trazado de terminal compartido). |
@@ -244,3 +244,32 @@ En un intento posterior, `dev/chat.py` agotó el tiempo de espera al consultar `
 ### Conclusión
 
 El contenedor de pruebas tuvo 139 pruebas aprobadas y 5 omitidas. En la prueba inicial en Azure, el agente respondió a `/health`, citó la política de devoluciones y registró la solicitud tras la aprobación del asesor. Un intento posterior de `/health` terminó por tiempo de espera. En local, `uvicorn` arrancó con Cosmos DB como almacén de conversaciones y respondió HTTP 200 a `/health`. Quedó pendiente comprobar que una acción pendiente se conserva tras reiniciar `uvicorn` y se puede aprobar en la misma sesión, así como verificar la duración del job `deploy`.
+
+
+## Sesión 10 — Trazas por turno y dashboard
+
+Equipo: `team-01`. App Insights: `appi-team-01`. Los cuatro casos contra el agente desplegado (paso 8).
+
+| Caso | `operation_Id` | Latencia (ms) | Tokens de entrada | Tokens de salida | Tools | Error | Observaciones |
+|---|---|---|---|---|---|---|---|
+| Saludo | `1d045cb43f3911367268f13cd9f3cbbe` | 5036 | 1620 | 186 | — | — | 1 LLM call, intent `greeting`. El span HTTP duró 10831 ms; la diferencia con la latencia del agente (5036 ms) es el overhead de red y serialización del streaming |
+| Consulta con retrieval | `9c11c131c7df88e83a421b3c8b190f91` | 11244 | 1705 | 752 | — | — | 2 LLM calls (rewrite de la query + respuesta), 2 citas de fee-refund-policy.docx, intent `product_question` |
+| Llamada a tool | `3080af42570351145607ecc1a099c8aa` | 25272 | 3541 | 1325 | get_charged_fees:error | — | 3 LLM calls, la tool tardó 10636 ms y devolvió error; el LLM consumió ~14 s. El modelo explicó el error al usuario sin inventar datos |
+| Error controlado | `ed17619c1ef4f944ba34fb79054e7260` | 7 | — | — | — | 422 | FastAPI rechazó el body antes de llegar al ChatService; no se creó span `chat.decision`. El error esperado era 404 con `agent.error=not_found` |
+
+### Lo que dice el workbook
+
+| Panel | Lo que viste |
+|---|---|
+| Latencia p95 por intención | `greeting` 5036 ms, `product_question` 11244 ms, `data_query` 25272 ms. Las consultas con tools tardan 5× más que un saludo |
+| Tokens por turno | `greeting` 1620/186, `product_question` 1705/752, `data_query` 3541/1325. Los turnos con tool duplican los tokens de entrada (el contexto crece con la tool definition y el resultado) |
+| Dónde se va el tiempo de un turno | En el turno con tool: LLM 14312 ms (52 %), Tool (MCP) 10636 ms (39 %), Cosmos DB 1552 ms (6 %). El MCP es casi la mitad del turno |
+| Tools con error | `get_charged_fees` con 1 error. La tool devolvió error de negocio y el modelo lo manejó correctamente |
+
+### ¿Qué optimizarías primero y por qué?
+
+La latencia del MCP (10.6 s de un turno de 25.3 s). El servidor MCP compartido tarda demasiado en responder — una sola llamada a `get_charged_fees` consume el 39 % del turno. Si el MCP respondiera en <1 s (como el mock local), el turno bajaría a ~15 s. Segundo, el LLM consume ~14 s en 3 llamadas; evaluar si el rewrite de la query se puede cachear o si se puede reducir el contexto para bajar la latencia de cada llamada.
+
+### Conclusión
+
+Las trazas de OpenTelemetry permiten ver exactamente dónde se gasta el tiempo de cada turno. El saludo es rápido (5 s, 1 LLM call), la consulta con retrieval moderada (11 s, 2 LLM calls) y la llamada a tool la más lenta (25 s, 3 LLM calls + MCP). El cuello de botella principal es el MCP compartido, no el LLM. El error controlado no generó span `chat.decision` porque FastAPI rechazó el body con 422 antes de llegar al servicio — el body del `az rest` no cumplió el schema esperado. Los atributos del span (`agent.intent`, tokens, tools, `agent.error`) permiten construir dashboards de operación sin exponer el contenido de las conversaciones.

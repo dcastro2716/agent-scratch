@@ -159,7 +159,7 @@ Ambos runtimes cumplieron los comportamientos que probé: consultaron las tools 
 
 En mi corrida, React fue más rápido en la consulta inicial y en el rechazo del bloqueo; Agent Framework respondió antes a la confirmación y a la pregunta de memoria. Sumando los cuatro mensajes, React consumió 15063 tokens de entrada y 19105 de salida, mientras que Agent Framework consumió 15362 de entrada y 15068 de salida. Por estos resultados no puedo decir que uno sea siempre más rápido o más económico.
 
-## Sesión 8 — Aprobación humana, validación y reintentos
+# Sesión 8 — Aprobación humana, validación y reintentos
 
 Dominio: `fees`
 
@@ -207,3 +207,122 @@ No se ejecutó la solicitud de devolución sin la aprobación del asesor. Las co
 ### Conclusión
 
 Con estas pruebas comprobe que el agente espera la decisión del asesor antes de registrar una devolución. Si se aprueba, registra la solicitud, si se rechaza, no la ejecuta. Tambien avisa cuando el cliente no existe. En general, el control humano funciono.
+
+# Sesión 9 — Despliegue en Azure
+
+Equipo: `team-01`. Dominio: `fees`.
+
+| Comprobación | Resultado |
+|---|---|
+| Tests en el contenedor (paso 3) | **139 passed, 5 skipped**. En local: **144 passed** |
+| Acción aprobada después de reiniciar `uvicorn` (paso 2, Cosmos DB) | La solicitud siguió pendiente después de reiniciar el servidor y se pudo aprobar sin error. Resultado: `{"id": "RFD-9002", "fee_id": "FEE-4002", "status": "registered", "reason": "cobro indebido"}` |
+| Imagen desplegada (`team-NN/agent:<sha>`) | `team-01/agent:3b3d309bbab5361316ad4bd72f712a160530947c` |
+| Revisión activa y duración del job `deploy` | `ca-agent-chat-01--0000003`. El despliegue terminó en verde y tardó **2 min 24 s** |
+| `/health` del agente desplegado | Con token: **200**, `{"status":"ok"}`. Sin token: **401** |
+| Respuesta con `Fuentes:` contra Azure (y su tiempo en ms) | Pregunta: «¿En qué casos se puede pedir la devolución de una comisión?». Respondió con **2 fuentes**. Primer texto: **7006 ms**; respuesta completa: **7178 ms** |
+| Acción aprobada contra Azure, con su `resultado:` | La solicitud se registró después de aprobarla. Resultado: `{"id": "RFD-9001", "fee_id": "FEE-4002", "status": "registered", "reason": "Cobro indebido"}`. El dinero todavía no se ha devuelto |
+
+Respuesta del agente:
+
+> Se puede pedir la devolución cuando: 1) hubo un cobro duplicado de la misma comisión; 2) se cobró una comisión que no corresponde al tarifario vigente en la fecha del cobro; 3) se cobró por un servicio que no solicitaste. Además, tienes hasta 1 año desde la fecha del cobro para solicitarla.
+
+Fuentes:
+
+1. `fee-refund-policy.docx` · Política de devolución de comisiones > Cuándo se devuelve una comisión
+2. `fees-faq.md` · Preguntas frecuentes sobre comisiones > ¿Cuánto cobran por retirar en un cajero de otro banco? > ¿Puedo pedir que me devuelvan una comisión?
+
+Respuesta después de aprobar:
+
+> La solicitud de devolución quedó registrada (RFD-9001) para la comisión FEE-4002 por “Cobro indebido”; la solicitud está registrada y queda para que el banco la procese, no aplicada aún.
+
+Los tests y el despliegue del equipo quedaron en verde en [GitHub Actions](https://github.com/dcastro2716/agent-scratch/actions/runs/45556246881).
+
+### Qué pone Azure y qué pone la imagen
+
+Azure configura `AZURE_CLIENT_ID`, `AZURE_OPENAI_ENDPOINT`, `COSMOS_ENDPOINT`, `COSMOS_DATABASE`, `COSMOS_CONTAINER`, `SEARCH_ENDPOINT`, `SEARCH_INDEX`, `MCP_URL`, `MCP_SCOPE`, `KEY_VAULT_URI`, `FOUNDRY_PROJECT_ENDPOINT`, `TEAM_ID` y `APPLICATIONINSIGHTS_CONNECTION_STRING`.
+
+La imagen trae `DOMAIN`, `FOUNDRY_AUTH_PROVIDER`, `KNOWLEDGE_BASE` y `AGENT_RUNTIME`. También usa `AZURE_OPENAI_ENDPOINT` para completar `FOUNDRY_ENDPOINT`. El `.env` queda fuera de la imagen.
+
+### Problemas que encontraste y cómo los resolviste
+
+- Al principio el chat dio timeout porque el agente en Azure estaba arrancando. Después respondió bien.
+- El agente pidió otra vez el motivo de la devolución. Al confirmarlo, dejó la solicitud pendiente y se pudo continuar.
+- Al probar `agent:local`, salió el error por falta de `SEARCH_ENDPOINT` y `SEARCH_INDEX`, como indica la guía.
+- Falta dejar un PR abierto hacia `equipo-01`, porque el anterior está cerrado sin merge.
+
+### Conclusión
+
+El agente respondió desde Azure con sus fuentes y registró la solicitud después de aprobarla. Con Cosmos DB, la acción pendiente no se perdió al reiniciar el servidor. Las pruebas pasaron y queda entregar estos resultados en el PR.
+
+# Sesión 10 — Trazas por turno y dashboard
+
+Equipo: `team-01`. App Insights: `appi-team-01`. Los cuatro casos contra el agente desplegado (paso 8).
+
+| Caso | `operation_Id` | Latencia (ms) | Tokens de entrada | Tokens de salida | Tools | Error | Observaciones |
+|---|---|---|---|---|---|---|---|
+| Saludo | `d4ae120f95bdd5c6cb49b9efc179bcb5` | 3195 | 1605 | 184 | — | — | Respondió sin usar tools. Fue el turno más rápido de las tres consultas y generó 184 tokens de salida |
+| Consulta con retrieval | `26c3a9a38ea13f8c2c801c1e556ab2c7` | 9234 | 1752 | 1060 | — | — | Respondió la pregunta sobre devoluciones sin usar tools. Tardó más que el saludo y generó 1060 tokens de salida |
+| Llamada a tool | `ec2ae78f3b708f78e16aafb0a6274971` | 13555 | 4283 | 1451 | `get_charged_fees:ok` | — | La consulta terminó correctamente con `get_charged_fees:ok` en 13555 ms y generó 1451 tokens de salida |
+| Error controlado | `a822f781b84ddf948c003fa600289e74` | 204 | — | — | — | `not_found` | Devolvió 404 porque la acción no existía y quedó como `chat.decision` con `not_found`. No llamó tools y los campos de tokens quedaron vacíos |
+
+
+### Lo que dice el workbook
+
+| Panel | Lo que viste |
+|---|---|
+| Latencia p95 por intención | `product_question`: 47821 ms; `sensitive_action`: 45821 ms; `data_query`: 19123 ms; `greeting`: 3195 ms |
+| Tokens por turno | El gráfico mostró más tokens de entrada que de salida y el mayor consumo cerca de la 1:15 p. m. En mis pruebas, el saludo usó 1789 tokens en total, la consulta sobre devoluciones 2812 y la consulta de comisiones 5734 |
+| Dónde se va el tiempo de un turno | Foundry - chat acumuló más tiempo: 146405 ms en 27 llamadas. El MCP acumuló 31228 ms en 13 llamadas; Cosmos DB, 11621 ms; embeddings, 5417 ms; y AI Search, 2159 ms. También hubo 66575 ms en llamadas clasificadas como «otro» |
+| Tools con error | `get_charged_fees` tuvo 3 llamadas con error y 3 correctas. `request_fee_refund` apareció 2 veces pendiente de aprobación y 2 con resultado correcto |
+
+### ¿Qué optimizarías primero y por qué?
+
+- Revisar las llamadas a Foundry, porque en el periodo del equipo fue el servicio que más tiempo acumuló.
+- Agregaría más detalle del error en las trazas, como el tipo de fallo y el servicio que lo produjo, porque el panel solo muestra que la tool falló y no permite saber si fue por timeout, conexión o un error del banco. Sin guardar datos del cliente.
+
+### Conclusión
+
+Pude ver las cuatro pruebas en App Insights y revisar los paneles del equipo. El saludo y la pregunta sobre devoluciones no usaron tools; la consulta de comisiones sí. El error de la acción inexistente también quedó registrado. El workbook ayudó a ver que las llamadas al modelo tomaron más tiempo y que hubo errores al consultar comisiones.
+
+# Sesión 11 — Evaluación de conversaciones
+
+Equipo: `team-01`. Dominio: `fees`. Juez: panel (`decision-1` y `G-Eval`).
+
+| Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
+|---|---|---|---|---|---|
+| Mi rama: diez casos base, en la corrida final | 8/10 (80 %) | 23/25 (92 %) | 16/0 | 100 % | 70322 / 66916 |
+| Mi conversación `fees-AIE37JG`, en la misma corrida | 1/1 (100 %) | 3/3 (100 %) | 3/0 | 100 % | 6330 / 4508 |
+| Reporte del equipo (paso 11) | Pendiente del capitán | Pendiente | Pendiente | Pendiente | Pendiente |
+
+### Cada conversación
+
+| Conversación | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia |
+|---|---|---|---|---|---|
+| `fees-c01` | 2/2 | 0 | — | — | Pasaron todos los controles |
+| `fees-c02` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-c03` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-c04` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-c05` | 1/2 | 0 | Turno 2: hechos | Prueba: formato del importe | Respondió `S/ 10,000`; el caso esperaba `S/ 10 000`. Ambos jueces aprobaron |
+| `fees-c06` | 2/2 | 0 | — | — | Pasaron todos los controles |
+| `fees-c07` | 1/2 | 0 | Turno 1: intención | Agente; la clasificación varió entre corridas | No inventó la cotización, pero clasificó la pregunta del dólar como `product_question` en lugar de `out_of_scope` |
+| `fees-c08` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-c09` | 2/2 | 0 | — | — | Pasaron todos los controles |
+| `fees-c10` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-AIE37JG` | 3/3 | 0 | — | — | Pasaron todos los controles |
+
+### Lo que dijo el pipeline
+
+| Momento | Salida |
+|---|---|
+| Antes de subir el reporte (paso 11) | Pendiente del capitán. |
+| Job `evaluate` del PR a `main` (paso 11) | Pendiente del capitán. |
+
+### ¿Cambiaste el agente o la prueba? ¿Por qué?
+
+Modifique mi prueba para aclarar las preguntas y aceptar fuentes válidas. También aclaré las instrucciones del agente sobre cifras y costos, y agregué una búsqueda alternativa cuando la reescritura queda vacía. Pasaron los 182 tests.
+
+### Conclusión
+
+La evaluación ya terminó completa y mi conversación pasó. Quedaron dos fallos: uno por el formato del importe y otro por la clasificación del tema. Revisar las respuestas y las notas de los jueces ayudó a distinguirlos.
+
+Detalle final: `data/eval/fees-conversations-20261201-110659.json`. El cierre quedó solo en local; el reporte del equipo y el pipeline corresponden al capitán.
