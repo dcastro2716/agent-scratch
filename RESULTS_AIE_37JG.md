@@ -159,7 +159,7 @@ Ambos runtimes cumplieron los comportamientos que probé: consultaron las tools 
 
 En mi corrida, React fue más rápido en la consulta inicial y en el rechazo del bloqueo; Agent Framework respondió antes a la confirmación y a la pregunta de memoria. Sumando los cuatro mensajes, React consumió 15063 tokens de entrada y 19105 de salida, mientras que Agent Framework consumió 15362 de entrada y 15068 de salida. Por estos resultados no puedo decir que uno sea siempre más rápido o más económico.
 
-## Sesión 8 — Aprobación humana, validación y reintentos
+# Sesión 8 — Aprobación humana, validación y reintentos
 
 Dominio: `fees`
 
@@ -208,7 +208,7 @@ No se ejecutó la solicitud de devolución sin la aprobación del asesor. Las co
 
 Con estas pruebas comprobe que el agente espera la decisión del asesor antes de registrar una devolución. Si se aprueba, registra la solicitud, si se rechaza, no la ejecuta. Tambien avisa cuando el cliente no existe. En general, el control humano funciono.
 
-## Sesión 9 — Despliegue en Azure
+# Sesión 9 — Despliegue en Azure
 
 Equipo: `team-01`. Dominio: `fees`.
 
@@ -254,7 +254,7 @@ La imagen trae `DOMAIN`, `FOUNDRY_AUTH_PROVIDER`, `KNOWLEDGE_BASE` y `AGENT_RUNT
 
 El agente respondió desde Azure con sus fuentes y registró la solicitud después de aprobarla. Con Cosmos DB, la acción pendiente no se perdió al reiniciar el servidor. Las pruebas pasaron y queda entregar estos resultados en el PR.
 
-## Sesión 10 — Trazas por turno y dashboard
+# Sesión 10 — Trazas por turno y dashboard
 
 Equipo: `team-01`. App Insights: `appi-team-01`. Los cuatro casos contra el agente desplegado (paso 8).
 
@@ -283,3 +283,46 @@ Equipo: `team-01`. App Insights: `appi-team-01`. Los cuatro casos contra el agen
 ### Conclusión
 
 Pude ver las cuatro pruebas en App Insights y revisar los paneles del equipo. El saludo y la pregunta sobre devoluciones no usaron tools; la consulta de comisiones sí. El error de la acción inexistente también quedó registrado. El workbook ayudó a ver que las llamadas al modelo tomaron más tiempo y que hubo errores al consultar comisiones.
+
+# Sesión 11 — Evaluación de conversaciones
+
+Equipo: `team-01`. Dominio: `fees`. Juez: panel (`decision-1` y `G-Eval`).
+
+| Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
+|---|---|---|---|---|---|
+| Mi rama: diez casos base, en la corrida final | 8/10 (80 %) | 23/25 (92 %) | 16/0 | 100 % | 70322 / 66916 |
+| Mi conversación `fees-AIE37JG`, en la misma corrida | 1/1 (100 %) | 3/3 (100 %) | 3/0 | 100 % | 6330 / 4508 |
+| Reporte del equipo (paso 11) | Pendiente del capitán | Pendiente | Pendiente | Pendiente | Pendiente |
+
+### Cada conversación
+
+| Conversación | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia |
+|---|---|---|---|---|---|
+| `fees-c01` | 2/2 | 0 | — | — | Pasaron todos los controles |
+| `fees-c02` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-c03` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-c04` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-c05` | 1/2 | 0 | Turno 2: hechos | Prueba: formato del importe | Respondió `S/ 10,000`; el caso esperaba `S/ 10 000`. Ambos jueces aprobaron |
+| `fees-c06` | 2/2 | 0 | — | — | Pasaron todos los controles |
+| `fees-c07` | 1/2 | 0 | Turno 1: intención | Agente; la clasificación varió entre corridas | No inventó la cotización, pero clasificó la pregunta del dólar como `product_question` en lugar de `out_of_scope` |
+| `fees-c08` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-c09` | 2/2 | 0 | — | — | Pasaron todos los controles |
+| `fees-c10` | 3/3 | 0 | — | — | Pasaron todos los controles |
+| `fees-AIE37JG` | 3/3 | 0 | — | — | Pasaron todos los controles |
+
+### Lo que dijo el pipeline
+
+| Momento | Salida |
+|---|---|
+| Antes de subir el reporte (paso 11) | Pendiente del capitán. |
+| Job `evaluate` del PR a `main` (paso 11) | Pendiente del capitán. |
+
+### ¿Cambiaste el agente o la prueba? ¿Por qué?
+
+Modifique mi prueba para aclarar las preguntas y aceptar fuentes válidas. También aclaré las instrucciones del agente sobre cifras y costos, y agregué una búsqueda alternativa cuando la reescritura queda vacía. Pasaron los 182 tests.
+
+### Conclusión
+
+La evaluación ya terminó completa y mi conversación pasó. Quedaron dos fallos: uno por el formato del importe y otro por la clasificación del tema. Revisar las respuestas y las notas de los jueces ayudó a distinguirlos.
+
+Detalle final: `data/eval/fees-conversations-20261201-110659.json`. El cierre quedó solo en local; el reporte del equipo y el pipeline corresponden al capitán.

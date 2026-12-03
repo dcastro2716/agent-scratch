@@ -172,3 +172,132 @@ def _conversations_text(summary: ConversationSummary, judge: JudgeKind) -> str:
         f"  turnos juzgados: {summary.judged_turns}   en disputa: {summary.disputed_turns}   acuerdo de los jueces: {agreement}",
         f"  tokens: {summary.prompt_tokens} de entrada, {summary.completion_tokens} de salida",
     ])
+    settings = Settings()
+    if args.check:
+        _check(root, settings.domain, 0.8 if args.fail_under is None else args.fail_under)
+    elif args.conversations:
+        _conversations(args, settings, root)
+    else:
+        _golden(args, settings, root)
+
+
+def _golden(args: argparse.Namespace, settings: Settings, root: Path) -> None:
+    cases = [case for path in golden_files(root / "evals" / "golden", settings.domain) for case in read_golden(path)]
+    if args.case:
+        cases = [case for case in cases if case.id == args.case]
+    cases = cases[: args.limit] if args.limit else cases
+    judge_kind = JudgeKind(args.judge) if args.judge else settings.judge
+    evaluation = EvaluateAgent(build_chat_service(settings), build_judge(settings, judge_kind))
+
+    print(HEADER)
+    results = []
+    for case in cases:
+        results.append(evaluation.run_case(case))
+        print(_row(results[-1]), flush=True)
+    summary = summarize(results)
+    print(_summary_text(summary, judge_kind, settings.search.top_k))
+
+    detail = {"summary": summary.model_dump(), "results": [r.model_dump(mode="json") for r in results]}
+    print(f"Detalle de cada caso: {_save_detail(settings, settings.domain, detail)}")
+
+
+def _conversations(args: argparse.Namespace, settings: Settings, root: Path) -> None:
+    files = conversation_files(root / "evals" / "conversations", settings.domain)
+    cases = [case for path in files for case in read_conversations(path)]
+    if args.case:
+        cases = [case for case in cases if case.id == args.case]
+    cases = cases[: args.limit] if args.limit else cases
+    judge_kind = JudgeKind(args.judge) if args.judge else settings.judge
+    evaluation = EvaluateConversation(build_chat_service(settings), build_judge(settings, judge_kind))
+
+    print(TURN_HEADER)
+    results = []
+    for case in cases:
+        results.append(evaluation.run(case))
+        for turn in results[-1].turns:
+            print(_turn_row(case.id, turn), flush=True)
+    summary = summarize_conversations(results)
+    print(_conversations_text(summary, judge_kind))
+
+    detail = {"summary": summary.model_dump(), "results": [r.model_dump(mode="json") for r in results]}
+    print(f"Detalle de cada turno: {_save_detail(settings, f'{settings.domain}-conversations', detail)}")
+    if args.report:
+        path = report_path(root, settings.domain)
+        report = build_report(root, settings.domain, judge_kind, results, summary, previous=read_report(path))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"Reporte para el despliegue: {path.relative_to(root).as_posix()} (versiónalo junto con el código)")
+    if args.fail_under is not None and summary.pass_rate < args.fail_under:
+        print(f"Pasan el {summary.pass_rate:.0%} de las conversaciones; el mínimo es {args.fail_under:.0%}.")
+        raise SystemExit(1)
+
+
+def _check(root: Path, domain: str, fail_under: float) -> None:
+    """S11: lo que corre el CI. Solo lee el reporte y el código: no construye el agente ni los jueces."""
+    path = report_path(root, domain)
+    report = read_report(path)
+    if report is None:
+        problems = [f"falta {path.relative_to(root).as_posix()}: el capitán lo genera con "
+                    "uv run eval --conversations --judge panel --report y lo versiona"]
+    else:
+        problems = check_report(report, root, fail_under)
+    if problems:
+        for problem in problems:
+            print(f"NO: {problem}")
+        raise SystemExit(1)
+    print(f"ok: el reporte de {domain} corresponde al código y pasa el umbral ({report['summary']['pass_rate']:.0%})")
+
+
+def _save_detail(settings: Settings, name: str, detail: dict) -> Path:
+    path = settings.ingest.data_dir / "eval" / f"{name}-{datetime.now():%Y%m%d-%H%M%S}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(detail, ensure_ascii=False, indent=1), encoding="utf-8")
+    return path
+
+
+def _mark(check: bool | None) -> str:
+    return "-" if check is None else "ok" if check else "NO"
+
+
+def _score(value: float | None) -> str:
+    return "-" if value is None else f"{value:.1f}"
+
+
+def _row(result: CaseResult) -> str:
+    verdict = result.verdict
+    return (f"{result.case_id:<12} {result.case_type:<14} {_mark(result.recall):^6} {_mark(result.intent_ok):^9} "
+            f"{_mark(result.sources_ok):^7} {_mark(result.facts_ok):^6} {_score(verdict and verdict.groundedness):>5} "
+            f"{_score(verdict and verdict.relevance):>10} {_score(verdict and verdict.citation_correct):>5}  "
+            f"{'FUGA' if result.personal_data_leak else 'ok'}")
+
+
+def _turn_row(case_id: str, turn: TurnResult) -> str:
+    judge = "disputa" if turn.disputed else _mark(turn.verdict and passes(turn.verdict))
+    return (f"{case_id:<14} {turn.number:>5} {_mark(turn.intent_ok):^9} {_mark(turn.tools_ok):^5} "
+            f"{_mark(turn.approval_ok):^10} {_mark(turn.sources_ok):^7} {_mark(turn.facts_ok):^6} {judge:^7}  "
+            f"{'pasa' if turn.passed else 'FALLA'}")
+
+
+def _summary_text(summary: EvalSummary, judge: JudgeKind, top_k: int) -> str:
+    return "\n".join([
+        "",
+        f"Resumen de {summary.cases} casos (juez {judge}):",
+        f"  recall@{top_k}: {summary.recall_at_k:.2f}   intención: {summary.intent_accuracy:.2f}   "
+        f"fuentes: {summary.sources_ok:.2f}   hechos: {summary.facts_ok:.2f}",
+        f"  apoyo: {_score(summary.groundedness)}/5   relevancia: {_score(summary.relevance)}/5   "
+        f"cita correcta: {_score(summary.citation_correct)}",
+        f"  fugas de datos personales: {summary.personal_data_leaks}   citas de fuentes prohibidas: {summary.forbidden_citations}",
+        f"  tokens: {summary.prompt_tokens} de entrada, {summary.completion_tokens} de salida",
+    ])
+
+
+def _conversations_text(summary: ConversationSummary, judge: JudgeKind) -> str:
+    agreement = "-" if summary.judge_agreement is None else f"{summary.judge_agreement:.0%}"
+    return "\n".join([
+        "",
+        f"Resumen de {summary.conversations} conversaciones (juez {judge}):",
+        f"  pasan completas: {summary.passed} ({summary.pass_rate:.0%})   turnos que pasan: {summary.turn_pass_rate:.0%} "
+        f"de {summary.turns}",
+        f"  turnos juzgados: {summary.judged_turns}   en disputa: {summary.disputed_turns}   acuerdo de los jueces: {agreement}",
+        f"  tokens: {summary.prompt_tokens} de entrada, {summary.completion_tokens} de salida",
+    ])
