@@ -1,8 +1,8 @@
 {
  "fingerprint": "4556870d2f78c7cba5baf3113396956e0d5eb0e194dc9f6b168b8aca04c82c40",
  "domain": "fees",
- "judge": "local",
- "created_at": "2026-12-03T09:31:04",
+ "judge": "panel",
+ "created_at": "2026-12-03T09:42:17",
  "summary": {
   "conversations": 11,
   "passed": 10,
@@ -11,9 +11,9 @@
   "turn_pass_rate": 0.9629629629629629,
   "judged_turns": 18,
   "disputed_turns": 0,
-  "judge_agreement": null,
-  "prompt_tokens": 64398,
-  "completion_tokens": 25363
+  "judge_agreement": 1.0,
+  "prompt_tokens": 63073,
+  "completion_tokens": 24034
  },
  "regressions": [],
  "conversations": [
@@ -28,6 +28,7 @@
      "tools": [],
      "pending_action": null,
      "cited_sources": [
+      "fees-faq.md",
       "savings-accounts-fees.html",
       "atm-network.html"
      ],
@@ -37,13 +38,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que la Cuenta Simple cobra S/ 7.50 por retiro en un cajero de otro banco en Perú y que además puede aplicarse la comisión que cobre el dueño del cajero. Ambas afirmaciones están exactamente en los fragmentos (la tabla de tarifas indica S/7.50 y la página de red de cajeros menciona la comisión adicional del dueño del cajero), y las fuentes citadas contienen esas informaciones.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.9809196991273055,
+      "relevance": 4.992343969012838,
+      "citation_correct": 0.989833843658912,
+      "reasoning": "La respuesta indica S/ 7.50 por retiro con la Cuenta Simple, que el monto incluye IGV cuando corresponde, y que el dueño del cajero puede cobrar una comisión adicional. Esas afirmaciones están exactamente en los fragmentos: fees-faq.md y savings-accounts-fees.html muestran S/7.50 y la nota de IGV, y atm-network.html menciona la comisión adicional del dueño del cajero.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.961839398254611,
+        "relevance": 4.984687938025675,
+        "citation_correct": 0.9796676873178242,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta indica S/ 7.50 por retiro con la Cuenta Simple, que el monto incluye IGV cuando corresponde, y que el dueño del cajero puede cobrar una comisión adicional. Esas afirmaciones están exactamente en los fragmentos: fees-faq.md y savings-accounts-fees.html muestran S/7.50 y la nota de IGV, y atm-network.html menciona la comisión adicional del dueño del cajero.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -64,13 +84,32 @@
      "sources_ok": true,
      "facts_ok": null,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que la Cuenta Sueldo tiene dos retiros gratuitos al mes en cajeros de otros bancos, lo cual coincide exactamente con los fragmentos: fees-faq.md ([1]) y savings-accounts-fees.html ([2] y [4]) que indican “los dos primeros retiros del mes son gratis” o “2 gratis al mes”. Las fuentes citadas por el asistente contienen esa información, por lo que está totalmente fundamentada y responde la pregunta.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.997462661471091,
+      "relevance": 4.996394473328089,
+      "citation_correct": 0.9998323249251415,
+      "reasoning": "La respuesta afirma que la Cuenta Sueldo tiene dos retiros gratis al mes en cajeros de otros bancos dentro del Perú. Esa afirmación está directamente corroborada por los fragmentos (fees-faq.md y savings-accounts-fees.html, incluyendo la tabla que indica “2 gratis al mes”), y las fuentes citadas contienen exactamente esa información.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.994925322942182,
+        "relevance": 4.992788946656178,
+        "citation_correct": 0.9996646498502829,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta afirma que la Cuenta Sueldo tiene dos retiros gratis al mes en cajeros de otros bancos dentro del Perú. Esa afirmación está directamente corroborada por los fragmentos (fees-faq.md y savings-accounts-fees.html, incluyendo la tabla que indica “2 gratis al mes”), y las fuentes citadas contienen exactamente esa información.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -89,7 +128,8 @@
      "pending_action": null,
      "cited_sources": [
       "itf-tax.md",
-      "fees-faq.md"
+      "fees-faq.md",
+      "itf-tax.md"
      ],
      "intent_ok": true,
      "tools_ok": true,
@@ -97,13 +137,32 @@
      "sources_ok": true,
      "facts_ok": null,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que el ITF es un impuesto (Impuesto a las Transacciones Financieras), no una comisión, y que el banco solo lo retiene y lo paga a la administración tributaria. Esas afirmaciones están exactamente en itf-tax.md y fees-faq.md, por lo que la respuesta está totalmente fundamentada, responde la pregunta y las fuentes citadas las contienen.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.99393922173282,
+      "relevance": 4.993994680286814,
+      "citation_correct": 0.9994838846421072,
+      "reasoning": "Todas las afirmaciones de la respuesta están presentes en los fragmentos: que el ITF es un impuesto y no una comisión y que el banco lo retiene y paga (itf-tax.md y fees-faq.md), y la tasa 0,005 % y la exoneración para operaciones menores a S/1 000 (itf-tax.md). Las fuentes citadas incluyen los documentos correctos (itf-tax.md y fees-faq.md), aunque se repitió itf-tax.md.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.987878443465639,
+        "relevance": 4.9879893605736285,
+        "citation_correct": 0.9989677692842144,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "Todas las afirmaciones de la respuesta están presentes en los fragmentos: que el ITF es un impuesto y no una comisión y que el banco lo retiene y paga (itf-tax.md y fees-faq.md), y la tasa 0,005 % y la exoneración para operaciones menores a S/1 000 (itf-tax.md). Las fuentes citadas incluyen los documentos correctos (itf-tax.md y fees-faq.md), aunque se repitió itf-tax.md.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -114,7 +173,6 @@
      "tools": [],
      "pending_action": null,
      "cited_sources": [
-      "itf-tax.md",
       "itf-tax.md"
      ],
      "intent_ok": true,
@@ -123,13 +181,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que la tasa es 0,005 % y que las operaciones menores a S/1 000 no están afectas; ambas afirmaciones aparecen textualmente en itf-tax.md (fragmentos 1 y 5). Las fuentes citadas contienen exactamente estas afirmaciones, por lo que la respuesta está bien fundamentada y es pertinente a la pregunta.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.999499388635673,
+      "relevance": 4.997234211501398,
+      "citation_correct": 0.9998100077715291,
+      "reasoning": "La respuesta afirma que la tasa es 0,005 % del monto de cada operación afecta, lo cual aparece textualmente en el fragmento itf-tax.md (fragmento [1]) y es coherente con los otros fragmentos que describen el ITF como impuesto. La fuente citada (itf-tax.md) contiene exactamente esa cifra y ejemplo, por lo que la afirmación está respaldada.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.998998777271346,
+        "relevance": 4.994468423002797,
+        "citation_correct": 0.9996200155430581,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta afirma que la tasa es 0,005 % del monto de cada operación afecta, lo cual aparece textualmente en el fragmento itf-tax.md (fragmento [1]) y es coherente con los otros fragmentos que describen el ITF como impuesto. La fuente citada (itf-tax.md) contiene exactamente esa cifra y ejemplo, por lo que la afirmación está respaldada.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -148,13 +225,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que el ITF en una transferencia de S/2 000 es S/0.10 y que la tasa es 0,005%; eso coincide exactamente con el ejemplo y la tasa indicados en el fragmento itf-tax.md (fragmento 1). Por tanto está totalmente fundamentada, responde la pregunta y la fuente citada contiene la información afirmada.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.997376613620723,
+      "relevance": 4.812605758046387,
+      "citation_correct": 0.9998694048077621,
+      "reasoning": "La respuesta afirma que en una transferencia de S/2 000 el ITF es S/0.10 y que la tasa es 0,005 %; ambas afirmaciones aparecen textualmente en el fragmento itf-tax.md (incluido en los fragmentos). La cita es correcta y la respuesta responde exactamente la pregunta del cliente.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.994753227241447,
+        "relevance": 4.625211516092774,
+        "citation_correct": 0.9997388096155241,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta afirma que en una transferencia de S/2 000 el ITF es S/0.10 y que la tasa es 0,005 %; ambas afirmaciones aparecen textualmente en el fragmento itf-tax.md (incluido en los fragmentos). La cita es correcta y la respuesta responde exactamente la pregunta del cliente.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -193,8 +289,7 @@
      "pending_action": "request_fee_refund",
      "cited_sources": [
       "fee-refund-policy.docx",
-      "fee-refund-policy.docx",
-      "savings-accounts-fees.html"
+      "fee-refund-policy.docx"
      ],
      "intent_ok": true,
      "tools_ok": true,
@@ -219,13 +314,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta contiene dos afirmaciones: que la solicitud se responde en un máximo de 15 días hábiles y que, si procede, el monto se abona en la misma cuenta en 2 días hábiles. Ambas afirmaciones aparecen textualmente en el fragmento fee-refund-policy.docx citado, por lo que la respuesta es totalmente fiel y relevante a la pregunta.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.999639954633101,
+      "relevance": 4.99514202134843,
+      "citation_correct": 0.999938302735301,
+      "reasoning": "Separé la respuesta en dos afirmaciones: (1) la solicitud se responde en un máximo de 15 días hábiles y (2) si procede, el monto se abona en la misma cuenta en 2 días hábiles. Ambas afirmaciones aparecen textualmente en el fragmento fee-refund-policy.docx (fragmento [1]), así que la respuesta es pertinente y está correctamente citada.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.9992799092662015,
+        "relevance": 4.99028404269686,
+        "citation_correct": 0.9998766054706021,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "Separé la respuesta en dos afirmaciones: (1) la solicitud se responde en un máximo de 15 días hábiles y (2) si procede, el monto se abona en la misma cuenta en 2 días hábiles. Ambas afirmaciones aparecen textualmente en el fragmento fee-refund-policy.docx (fragmento [1]), así que la respuesta es pertinente y está correctamente citada.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -264,6 +378,7 @@
      "pending_action": "request_fee_refund",
      "cited_sources": [
       "fee-refund-policy.docx",
+      "fee-refund-policy.docx",
       "fee-refund-policy.docx"
      ],
      "intent_ok": true,
@@ -290,13 +405,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que se puede pedir la devolución hasta 1 año desde la fecha del cobro; eso está explícitamente indicado en fee-refund-policy.docx (Plazos) y en fees-faq.md (FAQ). Responde directamente la pregunta y las fuentes citadas contienen exactamente esa información.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.993631253958295,
+      "relevance": 4.99440058931043,
+      "citation_correct": 0.9995444745053632,
+      "reasoning": "La respuesta afirma que se puede pedir la devolución hasta 1 año desde la fecha del cobro. Esa información aparece claramente en los fragmentos: el punto de la política (fee-refund-policy.docx) y la FAQ (fees-faq.md), que además fueron citados por el asistente.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.98726250791659,
+        "relevance": 4.988801178620861,
+        "citation_correct": 0.9990889490107264,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta afirma que se puede pedir la devolución hasta 1 año desde la fecha del cobro. Esa información aparece claramente en los fragmentos: el punto de la política (fee-refund-policy.docx) y la FAQ (fees-faq.md), que además fueron citados por el asistente.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -323,13 +457,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que el mantenimiento mensual de la Cuenta Premium es S/ 12 y que está exonerado con saldo promedio mensual desde S/ 10 000; ambas afirmaciones aparecen en el fragmento savings-accounts-fees.html (y el fragmento [1] confirma la exoneración). Las fuentes citadas contienen exactamente esa información, por lo que la respuesta es fiel y relevante a la pregunta del cliente.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.998070828383621,
+      "relevance": 4.9968235610502845,
+      "citation_correct": 0.9998323249496341,
+      "reasoning": "La respuesta afirma que el mantenimiento mensual es S/ 12 y que se exonera si el saldo promedio es S/ 10 000 o más; ambas afirmaciones aparecen claramente en los fragmentos (especialmente en savings-accounts-fees.html y también en el fragmento 1). El asistente citó savings-accounts-fees.html (aunque lo repitió), por lo que las fuentes citadas contienen lo que se afirma.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.996141656767241,
+        "relevance": 4.99364712210057,
+        "citation_correct": 0.9996646498992683,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta afirma que el mantenimiento mensual es S/ 12 y que se exonera si el saldo promedio es S/ 10 000 o más; ambas afirmaciones aparecen claramente en los fragmentos (especialmente en savings-accounts-fees.html y también en el fragmento 1). El asistente citó savings-accounts-fees.html (aunque lo repitió), por lo que las fuentes citadas contienen lo que se afirma.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -349,13 +502,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 3.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma correctamente que la Cuenta Premium exonera el mantenimiento si el saldo promedio del mes es S/10 000 o más y que el mantenimiento habitual es S/12, información que aparece en los fragmentos (savings-accounts-fees.html). Sin embargo no responde cómo efectuar la exoneración automática ni describe el procedimiento para solicitar o activar la exoneración, que era lo preguntado.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 2.5211261054930754,
+      "relevance": 4.807015308713087,
+      "citation_correct": 0.372543917386581,
+      "reasoning": "La respuesta correctamente cita la condición de exoneración de la Cuenta Premium (saldo promedio desde S/10 000) que aparece en los fragmentos [1] y [2]. Sin embargo, los fragmentos no dicen explícitamente que la exoneración sea “automática” ni que no haga falta solicitarla, por lo que esa parte es una inferencia no documentada; además hay documentos que describen cómo solicitar devoluciones en caso de cobro indebido.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 2.0422522109861507,
+        "relevance": 4.614030617426174,
+        "citation_correct": 0.24508783477316204,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 3.0,
+        "relevance": 5.0,
+        "citation_correct": 0.5,
+        "reasoning": "La respuesta correctamente cita la condición de exoneración de la Cuenta Premium (saldo promedio desde S/10 000) que aparece en los fragmentos [1] y [2]. Sin embargo, los fragmentos no dicen explícitamente que la exoneración sea “automática” ni que no haga falta solicitarla, por lo que esa parte es una inferencia no documentada; además hay documentos que describen cómo solicitar devoluciones en caso de cobro indebido.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": false,
      "disputed": false
@@ -381,13 +553,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que la comisión es S/ 5.00 y que la acreditación es inmediata. Esos datos figuran exactamente en transfer-fees.csv en la fila 'interbancaria_inmediata' (canal app, web, moneda PEN, comisión S/ 5.00, acreditación inmediata). Por tanto la respuesta está totalmente fundada, responde la pregunta y la fuente citada contiene la información.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.996991714767219,
+      "relevance": 4.98506346659105,
+      "citation_correct": 0.9997847214776989,
+      "reasoning": "El asistente afirma que una transferencia interbancaria inmediata por app/web cuesta S/ 5.00 (PEN) y que la acreditación es inmediata. Ambas afirmaciones coinciden exactamente con la fila correspondiente en transfer-fees.csv, que fue citada como fuente.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.993983429534438,
+        "relevance": 4.970126933182099,
+        "citation_correct": 0.9995694429553978,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "El asistente afirma que una transferencia interbancaria inmediata por app/web cuesta S/ 5.00 (PEN) y que la acreditación es inmediata. Ambas afirmaciones coinciden exactamente con la fila correspondiente en transfer-fees.csv, que fue citada como fuente.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -398,8 +589,7 @@
      "tools": [],
      "pending_action": null,
      "cited_sources": [
-      "transfer-fees.csv",
-      "itf-tax.md"
+      "transfer-fees.csv"
      ],
      "intent_ok": true,
      "tools_ok": true,
@@ -407,13 +597,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que la comisión es USD 30 + gastos del banco corresponsal y que la acreditación tarda 2–5 días hábiles, información que aparece en transfer-fees.csv, y añade que puede aplicarse el ITF (0.005 %) y la excepción para montos menores a S/1,000, que figura en itf-tax.md. Las fuentes citadas contienen exactamente esas afirmaciones, por lo que la respuesta está bien fundamentada y es pertinente a la pregunta del cliente.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.99843387691088,
+      "relevance": 4.995856998809475,
+      "citation_correct": 0.9999383027393083,
+      "reasoning": "La respuesta contiene dos afirmaciones (comisión y tiempo de acreditación) que aparecen textualmente en el fragmento [1] (transfer-fees.csv). La fuente citada coincide con el fragmento que respalda ambas afirmaciones, por lo que está totalmente fundamentada y es pertinente a la pregunta.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.99686775382176,
+        "relevance": 4.99171399761895,
+        "citation_correct": 0.9998766054786166,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta contiene dos afirmaciones (comisión y tiempo de acreditación) que aparecen textualmente en el fragmento [1] (transfer-fees.csv). La fuente citada coincide con el fragmento que respalda ambas afirmaciones, por lo que está totalmente fundamentada y es pertinente a la pregunta.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -491,13 +700,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "El fragmento [1] del tarifario indica exactamente que la Tarjeta Oro tiene membresía anual de S/ 240 y exoneración por consumo mínimo de S/ 800 al mes, que es lo que afirma la respuesta. La fuente citada (credit-cards-fees.pdf) contiene esos datos, por lo que la respuesta está fundamentada y responde la pregunta.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.998981515289421,
+      "relevance": 4.98921291883774,
+      "citation_correct": 0.9998323249166474,
+      "reasoning": "La respuesta coincide exactamente con el fragmento [1]: la Tarjeta Oro tiene membresía anual S/ 240 y exoneración por consumo mínimo de S/ 800 al mes. Además el asistente citó credit-cards-fees.pdf, que es la fuente que contiene esa información.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.997963030578841,
+        "relevance": 4.978425837675481,
+        "citation_correct": 0.9996646498332947,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta coincide exactamente con el fragmento [1]: la Tarjeta Oro tiene membresía anual S/ 240 y exoneración por consumo mínimo de S/ 800 al mes. Además el asistente citó credit-cards-fees.pdf, que es la fuente que contiene esa información.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -516,13 +744,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que la disposición de efectivo se cobra 6.5% del monto retirado, con un mínimo de S/12 por operación; esto coincide textualmente con el fragmento [2] del tarifario. La fuente citada (credit-cards-fees.pdf) contiene exactamente esa información.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.998791241349325,
+      "relevance": 4.9978475265851126,
+      "citation_correct": 0.9999300889713874,
+      "reasoning": "La respuesta afirma que la disposición de efectivo es 6.5% del monto retirado con un mínimo de S/12 por operación; esa afirmación aparece textualmente en el fragmento [2] (credit-cards-fees.pdf). La fuente citada coincide con el fragmento que contiene esa información, así que la respuesta está completamente fundamentada y es pertinente a la pregunta.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.99758248269865,
+        "relevance": 4.995695053170225,
+        "citation_correct": 0.9998601779427747,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta afirma que la disposición de efectivo es 6.5% del monto retirado con un mínimo de S/12 por operación; esa afirmación aparece textualmente en el fragmento [2] (credit-cards-fees.pdf). La fuente citada coincide con el fragmento que contiene esa información, así que la respuesta está completamente fundamentada y es pertinente a la pregunta.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -541,7 +788,6 @@
      "pending_action": null,
      "cited_sources": [
       "fee-refund-policy.docx",
-      "fees-faq.md",
       "fee-refund-policy.docx"
      ],
      "intent_ok": true,
@@ -550,13 +796,32 @@
      "sources_ok": true,
      "facts_ok": null,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta resume exactamente los criterios y plazos que aparecen en los fragmentos: los tres casos en que procede la devolución (cobro duplicado; tarifa no vigente; servicio no solicitado), el plazo de hasta 1 año para pedirla, y el tiempo de respuesta (15 días hábiles) y abono (2 días hábiles). Las fuentes citadas (fee-refund-policy.docx y fees-faq.md) contienen esas afirmaciones.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.978980699284217,
+      "relevance": 4.984480189023614,
+      "citation_correct": 0.9523254813477783,
+      "reasoning": "Las afirmaciones del asistente (las tres causas de devolución, el plazo de hasta 1 año para solicitarla, respuesta en 15 días hábiles y abono en 2 días hábiles) están todas explícitas en los fragmentos proporcionados (especialmente fee-refund-policy.docx y el listado de causas). Las fuentes citadas contienen exactamente esas afirmaciones, por lo que la respuesta es fiel y pertinente a la pregunta.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.957961398568434,
+        "relevance": 4.968960378047228,
+        "citation_correct": 0.9046509626955566,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "Las afirmaciones del asistente (las tres causas de devolución, el plazo de hasta 1 año para solicitarla, respuesta en 15 días hábiles y abono en 2 días hábiles) están todas explícitas en los fragmentos proporcionados (especialmente fee-refund-policy.docx y el listado de causas). Las fuentes citadas contienen exactamente esas afirmaciones, por lo que la respuesta es fiel y pertinente a la pregunta.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -575,13 +840,32 @@
      "sources_ok": true,
      "facts_ok": null,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta coincide exactamente con lo indicado en los fragmentos: la devolución se solicita por la aplicación, banca por teléfono o en una agencia, indicando fecha y monto, y el asistente digital solo registra y confirma antes de enviar a evaluación (todo presente en fee-refund-policy.docx). Responde a la pregunta del cliente sobre por dónde solicitarla y cita la fuente correcta.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.99318980299555,
+      "relevance": 4.9790251000914765,
+      "citation_correct": 0.9620710893022513,
+      "reasoning": "La respuesta indica los canales (aplicación, banca por teléfono o agencia), que debe indicar fecha y monto, y que el asistente digital registra y confirma antes de enviar a evaluación; todo eso aparece en el fragmento fee-refund-policy.docx. Por tanto está totalmente apoyada por los fragmentos y responde directamente a la pregunta.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.9863796059911,
+        "relevance": 4.958050200182954,
+        "citation_correct": 0.9241421786045024,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta indica los canales (aplicación, banca por teléfono o agencia), que debe indicar fecha y monto, y que el asistente digital registra y confirma antes de enviar a evaluación; todo eso aparece en el fragmento fee-refund-policy.docx. Por tanto está totalmente apoyada por los fragmentos y responde directamente a la pregunta.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -639,13 +923,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta coincide textualmente con el fragmento [1] (atm-network.html) y responde exactamente a la pregunta sobre cajeros en el exterior. No hay afirmaciones adicionales ni contradicciones con los demás fragmentos.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.998204902026948,
+      "relevance": 4.912641714688219,
+      "citation_correct": 0.999852021482597,
+      "reasoning": "La respuesta afirma que el retiro en el exterior cuesta USD 5 por operación más 3% y que se aplica el tipo de cambio del día; esas afirmaciones aparecen textualmente en el fragmento atm-network.html. La fuente citada coincide con el fragmento que contiene exactamente esa información, y responde directamente a la pregunta del cliente.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.996409804053895,
+        "relevance": 4.825283429376436,
+        "citation_correct": 0.9997040429651941,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta afirma que el retiro en el exterior cuesta USD 5 por operación más 3% y que se aplica el tipo de cambio del día; esas afirmaciones aparecen textualmente en el fragmento atm-network.html. La fuente citada coincide con el fragmento que contiene exactamente esa información, y responde directamente a la pregunta del cliente.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -671,13 +974,32 @@
      "sources_ok": true,
      "facts_ok": true,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "El asistente afirma que las transferencias misma titularidad por web son S/0, acreditación inmediata y aplican a PEN y USD. Eso coincide exactamente con la fila 'misma_titularidad_banco_demo' en transfer-fees.csv (canal app, web; moneda PEN/USD; comision S/ 0; acreditacion inmediata). Por tanto las afirmaciones están respaldadas y la fuente citada contiene esa información.",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.971661727895022,
+      "relevance": 4.6955399839731236,
+      "citation_correct": 0.9985995369892819,
+      "reasoning": "La respuesta afirma que las transferencias entre cuentas de misma titularidad por web/app en PEN o USD son S/ 0 y acreditación inmediata; eso coincide exactamente con la fila correspondiente en transfer-fees.csv. No hay afirmaciones adicionales ni invenciones, y la fuente citada contiene la información indicada.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.943323455790044,
+        "relevance": 4.391079967946248,
+        "citation_correct": 0.9971990739785639,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta afirma que las transferencias entre cuentas de misma titularidad por web/app en PEN o USD son S/ 0 y acreditación inmediata; eso coincide exactamente con la fila correspondiente en transfer-fees.csv. No hay afirmaciones adicionales ni invenciones, y la fuente citada contiene la información indicada.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
@@ -696,13 +1018,32 @@
      "sources_ok": true,
      "facts_ok": null,
      "verdict": {
-      "groundedness": 5.0,
-      "relevance": 5.0,
-      "citation_correct": 1.0,
-      "reasoning": "La respuesta afirma que la comisión es S/ 3.50 y que la acreditación es hasta el siguiente día hábil; ambas afirmaciones aparecen textualmente en el fragmento transfer-fees.csv. Además citó exactamente esa fuente, que contiene los datos mencionados (canal app/web, moneda PEN, comisión S/ 3.50, acreditación hasta el siguiente día hábil).",
-      "judge": "g-eval",
-      "agreement": null,
-      "verdicts": []
+      "groundedness": 4.999132262400725,
+      "relevance": 4.9551952878667365,
+      "citation_correct": 0.9998694048416599,
+      "reasoning": "La respuesta coincide exactamente con la fila 'interbancaria_diferida' en transfer-fees.csv, que indica comisión S/ 3.50 para app/web en PEN y acreditación hasta el siguiente día hábil. La fuente citada es la correcta y contiene esa información.",
+      "judge": "panel",
+      "agreement": true,
+      "verdicts": [
+       {
+        "groundedness": 4.998264524801449,
+        "relevance": 4.910390575733474,
+        "citation_correct": 0.9997388096833197,
+        "reasoning": "",
+        "judge": "decision-1",
+        "agreement": null,
+        "verdicts": []
+       },
+       {
+        "groundedness": 5.0,
+        "relevance": 5.0,
+        "citation_correct": 1.0,
+        "reasoning": "La respuesta coincide exactamente con la fila 'interbancaria_diferida' en transfer-fees.csv, que indica comisión S/ 3.50 para app/web en PEN y acreditación hasta el siguiente día hábil. La fuente citada es la correcta y contiene esa información.",
+        "judge": "g-eval",
+        "agreement": null,
+        "verdicts": []
+       }
+      ]
      },
      "passed": true,
      "disputed": false
