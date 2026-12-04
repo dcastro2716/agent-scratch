@@ -237,3 +237,44 @@ error permite ubicar el turno). En **Tools**, `—` si el turno no llamó ningun
 ### Conclusión
 
 Insights nos ayuda a saber el comportamiendo del agente y poder detectar puntos donde esta habiendo error antes de que la incidencia escale a más. Sin embargo, eso no esto, sino tambín sirve para multiples cosas como optimizar las respuestas del agente, reducir costos y mejorar la experiencia del usuario.
+
+## Sesión 11 — Evaluación de conversaciones
+
+Equipo: `team-01`. Dominio: _(paso 8: `DOMAIN` de tu `.env`)_. Juez: panel (decision-1 y G-Eval).
+
+| Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
+|---|---|---|---|---|---|
+| Tu rama (paso 8) | 9/10 | 93% de 27 | 18/1 | 94% | 63161/23359 |
+| Tu conversación, `fees-AIE11DC` (paso 9) | 1 | 100% de 2| 2/0 | 100% | 3662/1562 |
+| Reporte del equipo (paso 11) | _(paso 11.2, del capitán: pasan completas)_ | _(paso 11.2, del capitán: turnos que pasan)_ | _(paso 11.2, del capitán: turnos juzgados / en disputa)_ | _(paso 11.2, del capitán: acuerdo de los jueces)_ | _(paso 11.2, del capitán: tokens)_ |
+
+### Cada conversación
+
+| Conversación | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia |
+|---|---|---|---|---|---|
+| `<dominio>-c01` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c02` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c03` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c04` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c05` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c06` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c07` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c08` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c09` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-c10` | _(paso 8: filas `pasa` / turnos)_ | _(paso 8: turnos con `disputa`)_ | _(paso 8: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+| `<dominio>-AIE<CÓDIGO>` | _(paso 9: filas `pasa` / turnos)_ | _(paso 9: turnos con `disputa`)_ | _(paso 9: turno y columna en `NO`)_ | _(paso 10)_ | _(paso 10: `data/eval/`)_ |
+
+### Lo que dijo el pipeline
+
+| Momento | Salida de `uv run eval --check` |
+|---|---|
+| Antes de subir el reporte (paso 11) | _(paso 11.2: línea de `uv run eval --check`)_ |
+| Job `evaluate` del PR a `main` (paso 11) | _(paso 11.3: última línea del job `evaluate`)_ |
+
+### ¿Cambiaste el agente o la prueba? ¿Por qué?
+
+_(paso 10: qué cambiaste, en el agente o en un caso, y por qué)_
+
+### Conclusión
+
+_(tu lectura de las tablas de arriba: qué aprendiste del agente y de la prueba)_
