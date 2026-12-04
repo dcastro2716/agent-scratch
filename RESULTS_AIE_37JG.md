@@ -292,7 +292,7 @@ Equipo: `team-01`. Dominio: `fees`. Juez: panel (`decision-1` y `G-Eval`).
 |---|---|---|---|---|---|
 | Mi rama: diez casos base, en la corrida final | 8/10 (80 %) | 23/25 (92 %) | 16/0 | 100 % | 70322 / 66916 |
 | Mi conversación `fees-AIE37JG`, en la misma corrida | 1/1 (100 %) | 3/3 (100 %) | 3/0 | 100 % | 6330 / 4508 |
-| Reporte del equipo (paso 11) | Pendiente del capitán | Pendiente | Pendiente | Pendiente | Pendiente |
+| Reporte del equipo (paso 11) | 10/11 (91 %) | 26/27 (96 %) | 18/0 | 100 % | 63073 / 24034 |
 
 ### Cada conversación
 
@@ -312,10 +312,10 @@ Equipo: `team-01`. Dominio: `fees`. Juez: panel (`decision-1` y `G-Eval`).
 
 ### Lo que dijo el pipeline
 
-| Momento | Salida |
+| Momento | Salida de `uv run eval --check` |
 |---|---|
-| Antes de subir el reporte (paso 11) | Pendiente del capitán. |
-| Job `evaluate` del PR a `main` (paso 11) | Pendiente del capitán. |
+| Antes de subir el reporte (paso 11) | `ok: el reporte de fees corresponde al código y pasa el umbral (91%)` |
+| Job `evaluate` del PR a `main` (paso 11) | `ok: el reporte de fees corresponde al código y pasa el umbral (91%)` ([PR #68 integrado a main](https://github.com/dcastro2716/agent-scratch/pull/68)) |
 
 ### ¿Cambiaste el agente o la prueba? ¿Por qué?
 
@@ -325,4 +325,6 @@ Modifique mi prueba para aclarar las preguntas y aceptar fuentes válidas. Tambi
 
 La evaluación ya terminó completa y mi conversación pasó. Quedaron dos fallos: uno por el formato del importe y otro por la clasificación del tema. Revisar las respuestas y las notas de los jueces ayudó a distinguirlos.
 
-Detalle final: `data/eval/fees-conversations-20261201-110659.json`. El cierre quedó solo en local; el reporte del equipo y el pipeline corresponden al capitán.
+El reporte del capitán quedó en 91 % porque `fees-c05` agregó que la exoneración era automática, algo que las fuentes no indicaban. Esto muestra que no basta con responder el monto correcto: las condiciones también deben estar respaldadas. El pipeline cumplió su función al comprobar que el reporte correspondía al código y superaba el mínimo del 80 %.
+
+Detalle de mi evaluación: `data/eval/fees-conversations-20261201-110659.json`.
