@@ -122,6 +122,21 @@ def test_the_client_does_not_retry_a_request_that_was_refused(monkeypatch):
     assert calls == [1]
 
 
+def test_rate_limit_is_reported_as_429_after_only_one_retry(monkeypatch):
+    calls = []
+
+    def limited(request, timeout):
+        calls.append(1)
+        raise urllib.error.HTTPError(request.full_url, 429, "Too Many Requests", {}, io.BytesIO(b""))
+
+    monkeypatch.setattr(decision_client.urllib.request, "urlopen", limited)
+    monkeypatch.setattr(decision_client, "RETRY_DELAY_S", 0)
+    with pytest.raises(AgentError) as error:
+        DecisionClient("https://foundry.example", "key", timeout_s=5).post({})
+    assert error.value.kind is ErrorKind.RATE_LIMIT
+    assert len(calls) == 2
+
+
 def test_a_body_that_is_not_json_is_an_invalid_output(monkeypatch):
     monkeypatch.setattr(decision_client.urllib.request, "urlopen", lambda request, timeout: Response(b"<html>gateway</html>"))
 

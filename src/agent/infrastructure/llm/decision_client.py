@@ -42,7 +42,8 @@ class DecisionClient:
                 return json.loads(response.read().decode("utf-8"))
         except urllib.error.HTTPError as error:
             failure = TransientError if error.code == 429 or error.code >= 500 else AgentError
-            raise failure(ErrorKind.UPSTREAM, f"decision-1 respondió {error.code}") from error
+            kind = ErrorKind.RATE_LIMIT if error.code == 429 else ErrorKind.UPSTREAM
+            raise failure(kind, f"decision-1 respondió {error.code}") from error
         except TimeoutError as error:
             raise TransientError(ErrorKind.TIMEOUT, "decision-1 no respondió a tiempo") from error
         except urllib.error.URLError as error:

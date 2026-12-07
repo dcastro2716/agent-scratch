@@ -6,7 +6,8 @@ Levanta el agente en otra terminal:
 Luego este chat:
     uv run chainlit run dev/chat_web.py --port 8080
 
-AGENT_URL cambia la dirección del agente (por defecto http://127.0.0.1:8000).
+CHAT_WEB_URL cambia la dirección del agente (por defecto http://127.0.0.1:8000).
+AGENT_URL se acepta como alternativa. CHAT_WEB_URL tiene prioridad.
 """
 
 import json
@@ -15,7 +16,7 @@ import os
 import chainlit as cl
 import httpx
 
-AGENT_URL = os.environ.get("CHAT_WEB_URL", "http://127.0.0.1:8000").rstrip("/")
+AGENT_URL = (os.environ.get("CHAT_WEB_URL") or os.environ.get("AGENT_URL") or "http://127.0.0.1:8000").rstrip("/")
 TIMEOUT = 120.0
 
 TOOL_STATUS_LABEL = {
@@ -26,13 +27,45 @@ TOOL_STATUS_LABEL = {
 }
 
 
+def service_error(payload: dict, status: int | None = None) -> str:
+    if (status == 429 or payload.get("error") == "rate_limit"
+            or "decision-1 respondió 429" in str(payload.get("detail", ""))):
+        return ("El servicio de verificación está temporalmente ocupado. Espera un momento y vuelve a consultar. "
+                "Si ya solicitaste una devolución, revisa su estado antes de repetirla.")
+    if status == 504 or payload.get("error") == "timeout":
+        return "El servicio tardó demasiado en responder. Inténtalo más tarde."
+    return "No pudimos completar la respuesta por un problema del servicio. Inténtalo más tarde."
+
+
 @cl.on_chat_start
 async def on_start():
     cl.user_session.set("session_id", None)
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            response = await client.get(f"{AGENT_URL}/health")
+            response.raise_for_status()
+    except httpx.HTTPError:
+        await cl.Message(content="El chat está listo, pero el agente todavía no está disponible. "
+                         "Comprueba que el servicio del agente esté iniciado.").send()
+        return
+    await cl.Message(content="Hola, Jhon. Soy el asistente de comisiones del Banco Demo. "
+                     "Puedo explicar tus comisiones y ayudarte a preparar una solicitud de devolución. "
+                     "¿Qué necesitas consultar?").send()
 
 
 @cl.on_message
 async def on_message(message: cl.Message):
+    try:
+        await _on_message(message)
+    except httpx.TimeoutException:
+        await cl.Message(content="El agente tardó demasiado en responder. Puedes volver a consultar. "
+                         "Si había una acción pendiente, revisa su estado antes de pedirla otra vez.").send()
+    except httpx.RequestError:
+        await cl.Message(content="No se pudo conectar con el agente. Comprueba que esté iniciado "
+                         "y que la dirección del servicio sea correcta.").send()
+
+
+async def _on_message(message: cl.Message):
     session_id = cl.user_session.get("session_id")
     body = {"message": message.content}
     if session_id:
@@ -50,7 +83,11 @@ async def on_message(message: cl.Message):
         async with client.stream("POST", f"{AGENT_URL}/chat/stream", json=body) as response:
             if response.status_code != 200:
                 raw = await response.aread()
-                reply_msg.content = f"Error {response.status_code}: {raw.decode()}"
+                try:
+                    payload = json.loads(raw)
+                except (ValueError, UnicodeDecodeError):
+                    payload = {}
+                reply_msg.content = service_error(payload, response.status_code)
                 await reply_msg.update()
                 return
 
@@ -85,6 +122,8 @@ async def on_message(message: cl.Message):
                         await reply_msg.stream_token(data["text"])
 
                     elif event_name == "end":
+                        if not reply_msg.content:
+                            reply_msg.content = data.get("answer", "")
                         citations = data.get("citations", [])
                         pending_action = data.get("pending_action")
                         blocked = data.get("blocked")
@@ -93,8 +132,7 @@ async def on_message(message: cl.Message):
                             cl.user_session.set("session_id", new_sid)
 
                     elif event_name == "error":
-                        error_detail = data.get("detail", "Error desconocido")
-                        reply_msg.content += f"\n\n**Error:** {error_detail}"
+                        reply_msg.content += f"\n\n{service_error(data)}"
                         await reply_msg.update()
                         return
 
@@ -118,7 +156,7 @@ async def handle_approval(action: dict):
     session_id = cl.user_session.get("session_id")
 
     res = await cl.AskActionMessage(
-        content=f"**Acción pendiente de aprobación del asesor:**\n\n`{action['name']}({args})`\n\n¿Apruebas esta acción?",
+        content=f"**Revisión del asesor (demostración):**\n\n`{action['name']}({args})`\n\n¿Apruebas esta acción?",
         actions=[
             cl.Action(name="approve", payload={"value": "approve"}, label="Aprobar"),
             cl.Action(name="reject", payload={"value": "reject"}, label="Rechazar"),
@@ -130,7 +168,10 @@ async def handle_approval(action: dict):
         await cl.Message(content="Tiempo agotado. La acción sigue pendiente.").send()
         return
 
-    decision = res.get("value", "reject")
+    decision = res.get("payload", {}).get("value")
+    if decision not in {"approve", "reject"}:
+        await cl.Message(content="No se recibió una decisión válida. La acción sigue pendiente.").send()
+        return
     body = {
         "session_id": session_id,
         "action_id": action["id"],
@@ -146,7 +187,11 @@ async def handle_approval(action: dict):
     async with httpx.AsyncClient(timeout=TIMEOUT) as client:
         resp = await client.post(f"{AGENT_URL}/chat/actions", json=body)
         if resp.status_code != 200:
-            result_msg.content = f"Error {resp.status_code}: {resp.text}"
+            try:
+                payload = resp.json()
+            except ValueError:
+                payload = {}
+            result_msg.content = service_error(payload, resp.status_code)
             await result_msg.update()
             return
 

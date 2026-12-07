@@ -1,0 +1,13 @@
+BANCO DEMO — Equipo-01 / fees
+
+Portal conectado al agente mediante Chainlit. Cliente ficticio: Jhon.
+Los saldos y movimientos del portal son ilustrativos. Las respuestas del chat proceden del agente.
+No abrir index.html directamente: servir por HTTP en http://127.0.0.1:8765.
+
+Desde demo/agent-scratch, iniciar en terminales separadas:
+1. uv run uvicorn agent.infrastructure.bootstrap:create_app --factory --host 127.0.0.1 --port 8000
+2. sh dev/run_chat_web.sh
+3. sh dev/run_bank_portal.sh
+
+La aprobación del asesor en el chat es una demostración, no una separación real de roles.
+No compartir .env ni credenciales. El portal requiere los servicios locales activos.

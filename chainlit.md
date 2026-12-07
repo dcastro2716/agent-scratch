@@ -1,14 +1,13 @@
-# Welcome to Chainlit! 🚀🤖
+# Asistente de comisiones del Banco Demo
 
-Hi there, Developer! 👋 We're excited to have you on board. Chainlit is a powerful tool designed to help you prototype, debug and share applications built on top of LLMs.
+Consulta las comisiones de tu cuenta, entiende un cobro o prepara una solicitud de devolución.
 
-## Useful Links 🔗
+Puedes probar:
 
-- **Documentation:** Get started with our comprehensive [Chainlit Documentation](https://docs.chainlit.io) 📚
-- **Discord Community:** Join our friendly [Chainlit Discord](https://discord.gg/k73SQ3FyUh) to ask questions, share your projects, and connect with other developers! 💬
+- ¿En qué casos puedo pedir la devolución de una comisión?
+- Soy CUS-1001, ¿qué comisiones me cobraron?
+- Quiero solicitar la devolución de la comisión FEE-4002 por cobro indebido.
 
-We can't wait to see what you create with Chainlit! Happy coding! 💻😊
+El banco y sus datos son ficticios. Una solicitud registrada no significa que el dinero ya se devolvió.
 
-## Welcome screen
-
-To modify the welcome screen, edit the `chainlit.md` file at the root of your project. If you do not want a welcome screen, just leave this file empty.
+En esta demostración, la revisión del asesor aparece en el mismo chat. No representa una separación real de permisos entre cliente y asesor.

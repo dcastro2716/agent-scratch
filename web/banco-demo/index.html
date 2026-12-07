@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123247">
+  <title>Banco Demo — Mi espacio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5M3 9h18M5 10v8m5-8v8m4-8v8m5-8v8M3 21h18M3 18h18"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6ZM14 3v5h4M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.5 1-1.5 1.5-1.5 2M12 16h.01"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l-3 3V11a9 9 0 0 1 18 0Z"/><path d="M7 10h8M7 14h5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4ZM10 21h4"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M9 5.5A10 10 0 0 1 12 5c6 0 10 7 10 7a18 18 0 0 1-3.5 4M6 6.5A20 20 0 0 0 2 12s4 7 10 7a11 11 0 0 0 5-1.5M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-down-left" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6v12h12"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5ZM20 2v4m-2-2h4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8ZM11 13 21 3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5ZM8 8V6a4 4 0 0 1 8 0v2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+  </defs></svg>
+
+  <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+    <a class="brand" href="#inicio" aria-label="Banco Demo, inicio"><span class="brand-icon"><svg><use href="#i-bank"/></svg></span><span>Banco <span class="brand-light">Demo</span></span></a>
+    <div class="space-label">MI BANCA PERSONAL</div>
+    <nav class="main-nav">
+      <a href="#inicio" class="nav-item active" data-view="inicio"><svg><use href="#i-home"/></svg>Inicio</a>
+      <a href="#movimientos" class="nav-item" data-view="movimientos"><svg><use href="#i-move"/></svg>Movimientos</a>
+      <a href="#productos" class="nav-item" data-view="productos"><svg><use href="#i-card"/></svg>Mis productos</a>
+      <a href="#solicitudes" class="nav-item" data-view="solicitudes"><svg><use href="#i-file"/></svg>Mis solicitudes<span class="nav-count" id="request-count" hidden>1</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item help-link" data-action="help"><svg><use href="#i-help"/></svg>Centro de ayuda</button>
+      <div class="advisor-promo"><span class="promo-icon"><svg><use href="#i-chat"/></svg></span><h3>Tu banco, más cerca</h3><p>Resuelve tus dudas sobre comisiones sin salir de aquí.</p><button class="text-button" data-action="focus-chat">Consultar al asistente <svg><use href="#i-chevron"/></svg></button></div>
+      <div class="sidebar-footer"><svg><use href="#i-shield"/></svg><span>Equipo-01 <span class="tiny-separator">/</span> fees</span></div>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left"><button class="icon-button mobile-menu" id="menu-button" aria-label="Abrir menú" aria-expanded="false"><svg><use href="#i-menu"/></svg></button><span class="breadcrumb">Banca por internet <span>/</span> <strong>Mi espacio</strong></span></div>
+      <div class="topbar-right"><span class="demo-label">Vista de demostración</span><button class="icon-button notification-button" aria-label="Ver notificaciones" data-action="notifications"><svg><use href="#i-bell"/></svg><span></span></button><span class="topbar-divider"></span><button class="profile" data-action="profile" aria-label="Ver perfil de Jhon"><span class="avatar">J</span><span class="profile-copy"><strong>Jhon</strong><span>Cliente personal</span></span><svg class="profile-chevron"><use href="#i-down"/></svg></button></div>
+    </header>
+
+    <main class="workspace">
+      <section class="account-workspace" aria-label="Mi cuenta">
+        <div class="page-heading"><div><div class="eyebrow">TU ESPACIO PERSONAL</div><h1 id="page-title">Hola, Jhon <span class="greeting-dot">.</span></h1><p id="page-description">Todo lo que necesitas, en un solo lugar.</p></div><span class="today"><svg><use href="#i-clock"/></svg>5 dic, 2026</span></div>
+
+        <div id="overview-view">
+          <div class="overview-grid">
+            <section class="balance-card" aria-label="Cuenta principal">
+              <div class="balance-card-top"><span class="account-type"><span class="account-status"></span>Cuenta de ahorros en soles</span><button class="light-icon-button" data-action="account" aria-label="Ver detalles de la cuenta"><svg><use href="#i-more"/></svg></button></div>
+              <div class="balance-label">Saldo disponible <button class="light-icon-button eye-button" id="balance-toggle" aria-label="Ocultar saldo" aria-pressed="false"><svg><use href="#i-eye"/></svg></button></div>
+              <div class="balance-amount" id="balance-amount">S/ 12,840<span>.50</span></div>
+              <div class="balance-card-bottom"><span>•••• &nbsp; •••• &nbsp; 4821</span><span class="account-currency">PEN <span class="currency-dot"></span></span></div>
+              <div class="balance-art" aria-hidden="true"></div>
+            </section>
+            <section class="spending-card panel"><div class="section-top"><h2>Gastos del mes</h2><span class="small-muted">Diciembre</span></div><div class="spending-total">S/ 2,456<span>.80</span></div><div class="spending-comparison"><span>−8.2 %</span> respecto a noviembre</div><div class="mini-chart" aria-label="Gastos ficticios de julio a diciembre"><div><span style="--bar:40%"></span><small>Jul</small></div><div><span style="--bar:64%"></span><small>Ago</small></div><div><span style="--bar:49%"></span><small>Sep</small></div><div><span style="--bar:80%"></span><small>Oct</small></div><div><span style="--bar:68%"></span><small>Nov</small></div><div class="current"><span style="--bar:59%"></span><small>Dic</small></div></div></section>
+          </div>
+
+          <div class="quick-actions" aria-label="Accesos rápidos"><button data-action="movements"><span><svg><use href="#i-move"/></svg></span>Ver movimientos</button><button data-prompt="Quiero consultar las comisiones que me cobraron."><span><svg><use href="#i-file"/></svg></span>Consultar comisiones</button><button data-action="requests"><span><svg><use href="#i-clock"/></svg></span>Mis solicitudes</button></div>
+
+          <section class="fee-banner"><div class="fee-banner-icon"><svg><use href="#i-spark"/></svg></div><div><h2>¿Un cobro que no reconoces?</h2><p>Revisa tus comisiones con ayuda de nuestro asistente.</p></div><button class="text-button" data-prompt="No reconozco una comisión en mi cuenta. ¿Me ayudas a revisarla?">Revisar cobro <svg><use href="#i-chevron"/></svg></button></section>
+        </div>
+
+        <section class="transactions panel" id="transactions-section"><div class="section-top transaction-heading"><div><h2 id="transactions-title">Últimos movimientos</h2><p>Tu actividad más reciente en esta cuenta.</p></div><button class="text-button" id="all-movements" data-action="movements">Ver todos <svg><use href="#i-chevron"/></svg></button></div><div class="table-scroll"><table><thead><tr><th>Descripción</th><th>Fecha</th><th class="amount-cell">Monto</th></tr></thead><tbody id="transactions-body"></tbody></table></div><div class="table-foot"><svg><use href="#i-lock"/></svg>Movimientos ilustrativos. Consulta los datos del agente en el chat.</div></section>
+
+        <section class="panel requests-panel" id="requests-view" hidden><div class="section-top"><div><h2>Seguimiento de solicitudes</h2><p>Aquí encontrarás las solicitudes que prepares con el asistente.</p></div><span class="subtle-tag">Demostración</span></div><div id="requests-content"></div></section>
+        <section class="panel products-panel" id="products-view" hidden><div class="section-top"><h2>Tu cuenta de ahorros</h2><span class="status-label">Activa</span></div><div class="product-line"><span class="product-icon"><svg><use href="#i-bank"/></svg></span><div><h3>Ahorro en soles</h3><p>Cuenta terminada en 4821</p></div><strong>S/ 12,840.50</strong></div><p class="product-note">Consulta los movimientos o pregunta al asistente por las comisiones de esta cuenta.</p><button class="primary-button" data-action="movements">Ver movimientos</button></section>
+        <footer class="workspace-footer"><span>© 2026 Banco Demo</span><span>Datos ficticios para presentar el proyecto</span></footer>
+      </section>
+
+
+    </main>
+  </div>
+
+
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><div><span class="modal-kicker">BANCO DEMO</span><h2 id="modal-title"></h2></div><button class="icon-button" id="modal-close" aria-label="Cerrar ventana"><svg><use href="#i-close"/></svg></button></div><div id="modal-body"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="http://127.0.0.1:8080/copilot/index.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
