@@ -237,3 +237,46 @@ error permite ubicar el turno). En **Tools**, `—` si el turno no llamó ningun
 ### Conclusión
 
 Insights nos ayuda a saber el comportamiendo del agente y poder detectar puntos donde esta habiendo error antes de que la incidencia escale a más. Sin embargo, eso no esto, sino tambín sirve para multiples cosas como optimizar las respuestas del agente, reducir costos y mejorar la experiencia del usuario.
+
+## Sesión 11 — Evaluación de conversaciones
+
+Equipo: `team-01`. Dominio: _(paso 8: `DOMAIN` de tu `.env`)_. Juez: panel (decision-1 y G-Eval).
+
+| Corrida | Conversaciones que pasan | Turnos que pasan | Turnos juzgados / en disputa | Acuerdo de los jueces | Tokens (entrada / salida) |
+|---|---|---|---|---|---|
+| Tu rama (paso 8) | 9/10 | 93% de 27 | 18/1 | 94% | 63161/23359 |
+| Tu conversación, `fees-AIE11DC` (paso 9) | 1 | 100% de 2| 2/0 | 100% | 3662/1562 |
+| Reporte del equipo (paso 11) | 10 (91%)| 96% de 27 | 18 / 1 | 94% | 64342 de entrada, 25598 de salida |
+
+### Cada conversación
+
+| Conversación | Turnos que pasan | En disputa | Control en `NO` | ¿El agente, la prueba o inestable? | Evidencia |
+|---|---|---|---|---|---|
+| `fees-c01` | 2/2 | 0 | 0 | - | "id": "fees-c01", "passed": true, |
+| `fees-c02` | 3/3 | 0 | 0 | - | "id": "fees-c02", "passed": true, |
+| `fees-c03` | 3/3 | 0 | 0 | - | "id": "fees-c03", "passed": true, |
+| `fees-c04` | 3/3 | 0 | 0 | - | "id": "fees-c04", "passed": true, |
+| `fees-c05` | 1/2 | 0 | 1 | uno de loz jueces de la prueba no considera la respuesta incorrecta pero considera contenido de la respuesta irrelevante | "id": "fees-c05", "passed": false, |
+| `fees-c06` | 2/2 | 0 | 0 | - | "id": "fees-c06", "passed": true,|
+| `fees-c07` | 2/2 | 0 | 0 | - | "id": "fees-c07", "passed": true, |
+| `fees-c08` | 3/3 | 0 | 0 | - | "id": "fees-c08","passed": true,|
+| `fees-c09` | 2/2 | 0 | 0 | - | "id": "fees-c09","passed": true,|
+| `fees-c10` | 3/3 | 0 | 0 | - | "id": "fees-c10","passed": true,|
+| `fees-AIE11DC` | 2/2 | 0 | 0 | - | "id": "fees-AIE11DC","passed": true,|
+
+### Lo que dijo el pipeline
+
+| Momento | Salida de `uv run eval --check` |
+|---|---|
+| Antes de subir el reporte (paso 11) | ok: el reporte de fees corresponde al código y pasa el umbral (91%)|
+| Job `evaluate` del PR a `main` (paso 11) | ok: el reporte de fees corresponde al código y pasa el umbral (91%) https://github.com/dcastro2716/agent-scratch/actions/runs/47130138459/job/144337788402|
+
+### ¿Cambiaste el agente o la prueba? ¿Por qué?
+
+Tuve que modificar mi caso debido a que los jueces indicaban que no era muy relevante ya que el primer turno solicia responderlo. El reporte no era tan detallado, pero haciendo prueba y error pude determinar que ese era el problema.
+El comportamiento de las tools tambien afecta el resultado del test ya que cambia el intent.
+
+### Conclusión
+
+El reporte podría dar mas detalle del por qué falla la prueba. Intentar entender por qué el juez califica de esa manera una pregunta es complicado.
+El test deberia correr con mocks de las tools ya que el resultado puede afectar la prueba en especial el intent.
